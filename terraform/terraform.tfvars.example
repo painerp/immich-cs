@@ -14,8 +14,6 @@ ssh_key_path = "~/.ssh/id_rsa.pub"
 ###############################################################################
 
 enable_openstack = true
-enable_aws       = false  # Future support
-enable_gcp       = false  # Future support
 
 ###############################################################################
 # OpenStack Configuration
@@ -24,7 +22,7 @@ enable_gcp       = false  # Future support
 user_name              = "your-openstack-username"
 user_password          = "your-openstack-password"
 tenant_name            = "your-openstack-project"
-openstack_auth_url     = "https://your-openstack-endpoint:5000/v3"
+openstack_auth_url     = "https://private-cloud.informatik.hs-fulda.de:5000/v3"
 openstack_region       = "RegionOne"
 openstack_cacert_file  = "./os-trusted-cas"
 
@@ -34,7 +32,7 @@ openstack_agent_count  = 3  # Worker nodes
 
 # Instance flavors
 openstack_server_flavor  = "m1.medium"
-openstack_agent_flavor   = "m1.medium"
+openstack_agent_flavor   = "g1-3080.large"
 openstack_bastion_flavor = "m1.small"
 
 # Network configuration
@@ -46,14 +44,14 @@ openstack_floating_ip_pool  = "ext_net"
 # Feature Flags
 ###############################################################################
 
-enable_bastion       = true   # Set to false when using Tailscale for SSH
+enable_bastion       = false   # Set to false when using Tailscale for SSH
 enable_load_balancer = true   # Keep true for HA control plane
 
 ###############################################################################
 # Tailscale VPN Configuration (Optional)
 ###############################################################################
 
-enable_tailscale = false  # Set to true to enable Tailscale mesh VPN with ephemeral keys
+enable_tailscale = true  # Set to true to enable Tailscale mesh VPN with ephemeral keys
 
 # Tailscale API Key (OAuth Client Secret)
 # Create at: https://login.tailscale.com/admin/settings/oauth
@@ -131,7 +129,7 @@ external_api_cidrs = ["0.0.0.0/0"]  # Allowed IPs for K8s API access
 # - NVIDIA Container Toolkit
 # - NVIDIA Device Plugin
 # - NVIDIA DCGM Exporter (metrics)
-enable_nvidia_gpu_operator = false
+enable_nvidia_gpu_operator = true
 
 ###############################################################################
 # Longhorn Distributed Storage Configuration
@@ -157,10 +155,19 @@ enable_longhorn_backup = true
 # S3 endpoint URL for OpenStack Swift (leave empty to auto-detect)
 # Auto-detection replaces port 5000 with 8080 in the auth_url
 # Example: "https://swift.example.com:8080"
-longhorn_backup_s3_endpoint = ""
+longhorn_backup_s3_endpoint = "https://10.32.4.25"
 
 # S3 region for backups (typically matches OpenStack region)
 longhorn_backup_s3_region = "RegionOne"
+
+# Longhorn Backup schedule in cron format (default: daily at 2am)
+longhorn_backup_schedule = "0 2 * * *"
+
+# Longhorn Backup retention count (number of backups to keep)
+longhorn_backup_retention_count = 7
+
+# Longhorn Backup concurrency (number of simultaneous backups)
+longhorn_backup_concurrency = 2
 
 ###############################################################################
 # ArgoCD GitOps Configuration
@@ -178,5 +185,8 @@ argocd_admin_password = ""
 # Git repository URL for ArgoCD applications
 # - GitHub: https://github.com/username/repository.git
 argocd_repo_url = ""
+
+# Git branch to track for ArgoCD applications
+argocd_repo_branch = "main"
 
 

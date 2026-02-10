@@ -73,7 +73,7 @@ variable "openstack_server_flavor" {
 variable "openstack_agent_flavor" {
   description = "OpenStack flavor for agent nodes"
   type        = string
-  default     = "m1.medium"
+  default     = "g1-3080.large"
 }
 variable "openstack_bastion_flavor" {
   description = "OpenStack flavor for bastion host"
@@ -101,7 +101,7 @@ variable "openstack_floating_ip_pool" {
 variable "enable_bastion" {
   description = "Create bastion hosts in each cloud"
   type        = bool
-  default     = true
+  default     = false
 }
 variable "enable_load_balancer" {
   description = "Create load balancers in each cloud"
@@ -126,7 +126,7 @@ variable "external_api_cidrs" {
 variable "enable_tailscale" {
   description = "Enable Tailscale VPN on all cluster nodes for cross-cloud connectivity and bastion-free SSH"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "tailscale_api_key" {
@@ -209,7 +209,6 @@ variable "tailscale_oauth_client_id" {
   EOT
   type        = string
   sensitive   = true
-  default     = ""
 }
 
 variable "tailscale_oauth_client_secret" {
@@ -223,7 +222,6 @@ variable "tailscale_oauth_client_secret" {
   EOT
   type        = string
   sensitive   = true
-  default     = ""
 }
 
 ###############################################################################
@@ -247,7 +245,6 @@ variable "cloudflare_account_id" {
     Required if enable_cloudflare_tunnel is true.
   EOT
   type        = string
-  default     = ""
 }
 
 variable "cloudflare_tunnel_id" {
@@ -265,7 +262,6 @@ variable "cloudflare_tunnel_id" {
     Required if enable_cloudflare_tunnel is true.
   EOT
   type        = string
-  default     = ""
 }
 
 variable "cloudflare_tunnel_secret" {
@@ -284,7 +280,6 @@ variable "cloudflare_tunnel_secret" {
   EOT
   type        = string
   sensitive   = true
-  default     = ""
 }
 
 ###############################################################################
@@ -335,7 +330,7 @@ variable "longhorn_backup_s3_endpoint" {
     S3 endpoint URL for Longhorn backups (OpenStack Swift S3 API)
   EOT
   type        = string
-  default     = ""
+  default     = "https://10.32.4.25"
 }
 
 variable "longhorn_backup_s3_region" {
@@ -368,7 +363,7 @@ variable "longhorn_backup_concurrency" {
 variable "enable_nvidia_gpu_operator" {
   description = "Whether to deploy NVIDIA GPU Operator for automatic GPU support"
   type        = bool
-  default     = false
+  default     = true
 }
 
 ###############################################################################
@@ -377,7 +372,7 @@ variable "enable_nvidia_gpu_operator" {
 variable "enable_argocd" {
   description = "Whether to deploy ArgoCD for GitOps continuous deployment"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "argocd_admin_password" {
@@ -397,7 +392,7 @@ variable "argocd_repo_url" {
     - GitHub: https://github.com/username/repository (private repo requires authentication setup)
   EOT
   type        = string
-  default     = ""
+  default     = "https://github.com/painerp/immich-cs.git"
 }
 
 variable "argocd_repo_branch" {
