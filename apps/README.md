@@ -9,6 +9,10 @@ ArgoCD Application-Definitionen (Meta-Layer):
 - **immich-application.yaml** - ArgoCD App für Immich-Deployment
 - **cnpg-application.yaml** - ArgoCD App für CloudNativePG Operator
 - **prometheus-application.yaml** - ArgoCD App für Monitoring
+- **loki-application.yaml** - ArgoCD App für Loki Logging
+- **promtail-application.yaml** - ArgoCD App für Promtail Log Collector
+- **cloudflare-tunnel-application.yaml** - ArgoCD App für Cloudflare Tunnel
+- **tailscale-helm-application.yaml** - ArgoCD App für Tailscale Helm Chart
 
 Diese Dateien definieren, welche Git-Repositories ArgoCD überwachen soll.
 
@@ -17,13 +21,15 @@ Kubernetes-Manifeste für die Immich-Anwendung:
 
 - **namespace.yaml** - Namespace-Definition
 - **database-cluster.yaml** - PostgreSQL-Cluster (CNPG)
-- **prometheus-ingress.yaml** - Monitoring-Ingress
+- **proxygroup.yaml** - Tailscale ProxyGroup für Service-Zugriff
 
 #### immich/server/
 Immich Backend-Server:
 - **deployment.yaml** - Haupt-Deployment
 - **service.yaml** - Kubernetes Service
 - **pvc.yaml** - Persistent Volume Claim für Uploads
+- **config.yaml** - ConfigMap für Server-Konfiguration
+- **hpa.yaml** - Horizontal Pod Autoscaler
 - **monitor.yaml** - ServiceMonitor für Prometheus
 
 #### immich/machine-learning/
@@ -37,6 +43,20 @@ Valkey (Redis-Fork) für Caching:
 - **deployment.yaml** - Valkey-Deployment
 - **service.yaml** - Kubernetes Service
 - **pvc.yaml** - Persistent Storage
+- **monitor.yaml** - ServiceMonitor für Prometheus
+
+#### immich/grafana/
+Grafana-Dashboards für Monitoring:
+- **configmap.yaml** - ConfigMap für Dashboard-Konfiguration
+- **dashboard-immich.yaml** - Immich-Monitoring Dashboard
+- **dashboard-valkey.yaml** - Valkey-Monitoring Dashboard
+
+#### immich/tailscale/
+Tailscale-Ingress-Konfigurationen:
+- **immich.yaml** - Tailscale Ingress für Immich-Frontend
+- **prometheus.yaml** - Tailscale Ingress für Prometheus
+- **grafana.yaml** - Tailscale Ingress für Grafana
+- **alertmanager.yaml** - Tailscale Ingress für Alertmanager
 
 ## GitOps-Workflow
 

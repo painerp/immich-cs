@@ -22,17 +22,16 @@ Dieses Projekt stellt eine vollständige Infrastructure-as-Code (IaC) Lösung be
    # terraform.tfvars bearbeiten
    ```
 
-2. Infrastruktur deployen:
+2. Infrastruktur mit dem Rust TUI Tool deployen:
    ```bash
-   terraform init
-   terraform apply
+    ./im-deploy.sh
    ```
 
-3. ArgoCD-Anwendungen deployen (werden automatisch synchronisiert)
+3. ~10 Minuten warten, bis das Cluster vollständig aufgesetzt ist und ArgoCD synchronisiert ist.
 
 ## Voraussetzungen
 
-- Terraform >= 1.0
+- Terraform/OpenTofu
 - OpenStack-Zugangsdaten
 - SSH-Schlüsselpaar
 - (Optional) Rust für das im-deploy CLI-Tool
@@ -41,7 +40,10 @@ Dieses Projekt stellt eine vollständige Infrastructure-as-Code (IaC) Lösung be
 
 - **K3s** als leichtgewichtige Kubernetes-Distribution
 - **ArgoCD** für GitOps-basiertes Deployment
-- **PostgreSQL** (CNPG Operator) für Immich-Datenbank
-- **Valkey** (Redis-Fork) für Caching
 - **Longhorn** für persistenten Storage
-- **Prometheus** für Monitoring
+- **Tailscale** für sicheren Zugriff auf Cluster-Services
+- **Cloudflare Tunnel** als Ingress-Lösung für externe Zugriffe
+- **Monitoring**: Grafana, Prometheus, Alertmanager, Loki, Promtail
+- **Valkey** (Redis-Fork) für Caching
+- **PostgreSQL** (CNPG Operator) für Immich-Datenbank
+- **Immich** als Hauptanwendung
